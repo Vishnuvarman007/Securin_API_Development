@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html>
+<head>
+    <title>Test Recipe API</title>
+</head>
+<body>
+    <h2>Add Recipe</h2>
+    <form id="recipeForm">
+        <label>Title:</label><br>
+        <input type="text" id="title" value="Amish Blackberry and Strawberry Baked Oatmeal"><br><br>
+        
+        <label>Cuisine:</label><br>
+        <input type="text" id="cuisine" value="Amish and Mennonite Recipes"><br><br>
+        
+        <label>Rating:</label><br>
+        <input type="number" step="0.1" id="rating" value="5.0"><br><br>
+        
+        <label>Prep Time (minutes):</label><br>
+        <input type="number" id="prep_time" value="10"><br><br>
+        
+        <label>Cook Time (minutes):</label><br>
+        <input type="number" id="cook_time" value="40"><br><br>
+        
+        <button type="button" onclick="addRecipe()">Add Recipe</button>
+    </form>
+    
+    <h3>Response:</h3>
+    <pre id="response"></pre>
+
+    <script>
+        async function addRecipe() {
+            const data = {
+                title: document.getElementById('title').value,
+                cuisine: document.getElementById('cuisine').value,
+                rating: parseFloat(document.getElementById('rating').value),
+                prep_time: parseInt(document.getElementById('prep_time').value),
+                cook_time: parseInt(document.getElementById('cook_time').value)
+            };
+
+            try {
+                const response = await fetch('http://localhost:8080/receipe/add', {
+                    method: 'POST',
+                    headers: {
+                        'Content-Type': 'application/json'
+                    },
+                    body: JSON.stringify(data)
+                });
+                
+                const result = await response.json();
+                document.getElementById('response').textContent = JSON.stringify(result, null, 2);
+            } catch (error) {
+                document.getElementById('response').textContent = 'Error: ' + error.message;
+            }
+        }
+    </script>
+</body>
+</html>
